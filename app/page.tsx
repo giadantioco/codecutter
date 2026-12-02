@@ -1,10 +1,11 @@
 "use client";
-
 import { useState } from "react";
+import { countTokens } from "./lib/tokens";
 
 export default function Home() {
   const [code, setCode] = useState("");
   const [mode, setMode] = useState("full-code");
+  const inputTokens = countTokens(code);
 
   function handleCodeChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
     const newCode = e.target.value;
@@ -41,7 +42,7 @@ export default function Home() {
         <option value="full-code">Full code (layout or style questions)</option>
         <option value="logic-only">Logic only (no styles, fewer tokens)</option>
       </select>
-
+      {/*input*/}
       <div className="grid w-full max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
         <div className="flex flex-col gap-2">
           <label htmlFor="input-code" className="text-xs uppercase tracking-widest text-neutral-500">
@@ -54,8 +55,9 @@ export default function Home() {
             placeholder="Paste your component here..."
             className="h-96 w-full resize-none rounded-xl border border-neutral-800 bg-neutral-900 p-4 font-mono text-xs leading-relaxed focus:border-emerald-400 focus:outline-none"
           />
+          <p>Token count {inputTokens}</p>
         </div>
-
+        {/*output*/}
         <div className="flex flex-col gap-2">
           <label htmlFor="output-code" className="text-xs uppercase tracking-widest text-neutral-500">
             Cut code
