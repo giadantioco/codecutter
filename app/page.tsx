@@ -1,11 +1,17 @@
 "use client";
 import { useState } from "react";
 import { countTokens } from "./lib/tokens";
+import { removeIndentation } from "./lib/rules";
 
 export default function Home() {
   const [code, setCode] = useState("");
   const [mode, setMode] = useState("full-code");
   const inputTokens = countTokens(code);
+  const output = removeIndentation(code);
+  const outputTokens = countTokens(output);
+  const savedTokens = inputTokens - outputTokens;
+  const savedPercent = inputTokens > 0 ? Math.round(savedTokens / inputTokens * 100) : 0;
+
 
   function handleCodeChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
     const newCode = e.target.value;
@@ -55,7 +61,7 @@ export default function Home() {
             placeholder="Paste your component here..."
             className="h-96 w-full resize-none rounded-xl border border-neutral-800 bg-neutral-900 p-4 font-mono text-xs leading-relaxed focus:border-emerald-400 focus:outline-none"
           />
-          <p>Token count {inputTokens}</p>
+          <p>Token count: {inputTokens}</p>
         </div>
         {/*output*/}
         <div className="flex flex-col gap-2">
@@ -65,9 +71,12 @@ export default function Home() {
           <textarea
             id="output-code"
             readOnly
-            value={code}
+            value={output}
             className="h-96 w-full resize-none rounded-xl border border-neutral-800 bg-neutral-900/50 p-4 font-mono text-xs leading-relaxed text-neutral-300 focus:outline-none"
           />
+          <p>Token count: {outputTokens}</p>
+          <p>Token saving: {savedTokens}</p>
+          <p>Percentage: {savedPercent}%</p>
         </div>
       </div>
     </main>
