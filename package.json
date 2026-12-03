@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@babel/generator": "^8.1.5",
+    "@babel/parser": "^8.1.5",
     "js-tiktoken": "^1.0.21",
     "next": "16.4.6",
     "react": "19.3.0",
