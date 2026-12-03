@@ -2,15 +2,19 @@
 import { useState } from "react";
 import { countTokens } from "./lib/tokens";
 import { removeIndentation } from "./lib/rules";
+import { parseCode } from "./lib/parser";
 
 export default function Home() {
   const [code, setCode] = useState("");
   const [mode, setMode] = useState("full-code");
   const inputTokens = countTokens(code);
-  const output = removeIndentation(code);
+  const result = parseCode(code);
+  console.log(result.error);
+  const output = removeIndentation(result.code);
   const outputTokens = countTokens(output);
   const savedTokens = inputTokens - outputTokens;
   const savedPercent = inputTokens > 0 ? Math.round(savedTokens / inputTokens * 100) : 0;
+
 
 
   function handleCodeChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
