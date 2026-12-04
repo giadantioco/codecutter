@@ -3,16 +3,18 @@ import { useState } from "react";
 import { countTokens } from "./lib/tokens";
 import { removeIndentation } from "./lib/rules";
 import { parseCode } from "./lib/parser";
+import { Mode } from "./lib/parser";
 
 export default function Home() {
   const [code, setCode] = useState("");
-  const [mode, setMode] = useState("full-code");
+  const [mode, setMode] = useState<Mode>("full-code");
   const inputTokens = countTokens(code);
-  const result = parseCode(code);
+  const result = parseCode(code, mode);
   const output = removeIndentation(result.code);
   const outputTokens = countTokens(output);
   const savedTokens = inputTokens - outputTokens;
-  const savedPercent = inputTokens > 0 ? Math.round(savedTokens / inputTokens * 100) : 0;
+  const savedPercent =
+    inputTokens > 0 ? Math.round((savedTokens / inputTokens) * 100) : 0;
 
   function handleCodeChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
     const newCode = e.target.value;
@@ -20,7 +22,7 @@ export default function Home() {
   }
 
   function handleModeChange(e: React.ChangeEvent<HTMLSelectElement>) {
-    const newMode = e.target.value;
+    const newMode = e.target.value as Mode;
 
     setMode(newMode);
   }
@@ -51,7 +53,10 @@ export default function Home() {
       {/*input*/}
       <div className="grid w-full max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
         <div className="flex flex-col gap-2">
-          <label htmlFor="input-code" className="text-xs uppercase tracking-widest text-neutral-500">
+          <label
+            htmlFor="input-code"
+            className="text-xs uppercase tracking-widest text-neutral-500"
+          >
             Your code
           </label>
           <textarea
@@ -62,12 +67,20 @@ export default function Home() {
             className="h-96 w-full resize-none rounded-xl border border-neutral-800 bg-neutral-900 p-4 font-mono text-xs leading-relaxed focus:border-emerald-400 focus:outline-none"
           />
           {result.error ? <p>Error: {result.error}</p> : null}
-          {result.errorPosition ? <span>Line: {result.errorPosition.line}, Column: {result.errorPosition.column}</span> : null}
+          {result.errorPosition ? (
+            <span>
+              Line: {result.errorPosition.line}, Column:{" "}
+              {result.errorPosition.column}
+            </span>
+          ) : null}
           <p>Token count: {inputTokens}</p>
         </div>
         {/*output*/}
         <div className="flex flex-col gap-2">
-          <label htmlFor="output-code" className="text-xs uppercase tracking-widest text-neutral-500">
+          <label
+            htmlFor="output-code"
+            className="text-xs uppercase tracking-widest text-neutral-500"
+          >
             Cut code
           </label>
           <textarea
