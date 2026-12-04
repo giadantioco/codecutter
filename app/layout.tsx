@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Cookie } from "next/font/google";
+import { siteUrl } from "./lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,6 +20,7 @@ const cookie = Cookie({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Codecutter",
   description:
     "Trim your React and Tailwind components before pasting them into any AI assistant, and save tokens. Runs entirely in your browser — nothing is uploaded.",
