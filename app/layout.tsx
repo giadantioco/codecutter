@@ -21,6 +21,9 @@ const cookie = Cookie({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: {
+    google: "wnPV75cXWYpLy5OR1f0susZcWO8rtSq5L0AL8DqkbGI",
+  },
   title: "Codecutter",
   description:
     "Trim your React and Tailwind components before pasting them into any AI assistant, and save tokens. Runs entirely in your browser — nothing is uploaded.",
