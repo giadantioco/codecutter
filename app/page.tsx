@@ -28,24 +28,29 @@ export default function Home() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-neutral-950 px-6 py-12 text-neutral-100">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-8 px-6 py-12">
       <div className="max-w-2xl text-center">
-        <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
+        <h1 className="text-5xl font-display font-bold tracking-tight md:text-7xl">
           Codecutter
         </h1>
-        <h2 className="mt-2 text-lg text-emerald-400">
+        <h2 className="mt-2 text-lg text-accent">
           Cut your code, save your tokens
         </h2>
-        <p className="mt-4 text-sm text-neutral-400">
-          Paste a React component. Keep the styles if your question is about
-          layout, remove them if it is about logic.
+        <p className="mt-4 text-sm text-foreground/70">
+          Trim your React and Tailwind components before pasting them into
+          ChatGPT, Claude or any AI assistant, and save tokens. Runs entirely in
+          your browser — nothing is uploaded.
+        </p>
+        <p className="mt-2 text-sm text-foreground/50">
+          Keep the styles if your question is about layout, remove them if it is
+          about logic.
         </p>
       </div>
 
       <select
         value={mode}
         onChange={handleModeChange}
-        className="rounded-lg border border-neutral-700 bg-neutral-900 px-4 py-2 text-sm focus:border-emerald-400 focus:outline-none"
+        className="rounded-lg border border-foreground/20 bg-foreground/5 px-4 py-2 text-sm focus:border-accent focus:outline-none"
       >
         <option value="full-code">Full code (layout or style questions)</option>
         <option value="logic-only">Logic only (no styles, fewer tokens)</option>
@@ -55,7 +60,7 @@ export default function Home() {
         <div className="flex flex-col gap-2">
           <label
             htmlFor="input-code"
-            className="text-xs uppercase tracking-widest text-neutral-500"
+            className="text-xs uppercase tracking-widest text-foreground/50"
           >
             Your code
           </label>
@@ -64,22 +69,26 @@ export default function Home() {
             onChange={handleCodeChange}
             value={code}
             placeholder="Paste your component here..."
-            className="h-96 w-full resize-none rounded-xl border border-neutral-800 bg-neutral-900 p-4 font-mono text-xs leading-relaxed focus:border-emerald-400 focus:outline-none"
+            className="h-96 w-full resize-none rounded-xl border border-foreground/10 bg-foreground/5 p-4 font-mono text-xs leading-relaxed focus:border-accent focus:outline-none"
           />
-          {result.error ? <p>Error: {result.error}</p> : null}
+          {result.error ? (
+            <p className="text-sm text-red-400">Error: {result.error}</p>
+          ) : null}
           {result.errorPosition ? (
-            <span>
+            <span className="text-sm text-red-400">
               Line: {result.errorPosition.line}, Column:{" "}
               {result.errorPosition.column}
             </span>
           ) : null}
-          <p>Token count: {inputTokens}</p>
+          <p className="text-sm text-foreground/70">
+            Token count: {inputTokens}
+          </p>
         </div>
         {/*output*/}
         <div className="flex flex-col gap-2">
           <label
             htmlFor="output-code"
-            className="text-xs uppercase tracking-widest text-neutral-500"
+            className="text-xs uppercase tracking-widest text-foreground/50"
           >
             Cut code
           </label>
@@ -87,11 +96,17 @@ export default function Home() {
             id="output-code"
             readOnly
             value={output}
-            className="h-96 w-full resize-none rounded-xl border border-neutral-800 bg-neutral-900/50 p-4 font-mono text-xs leading-relaxed text-neutral-300 focus:outline-none"
+            className="h-96 w-full resize-none rounded-xl border border-foreground/10 bg-foreground/[0.03] p-4 font-mono text-xs leading-relaxed text-foreground/80 focus:outline-none"
           />
-          <p>Token count: {outputTokens}</p>
-          <p>Token saving: {savedTokens}</p>
-          <p>Percentage: {savedPercent}%</p>
+          <p className="text-sm text-foreground/70">
+            Token count: {outputTokens}
+          </p>
+          <p className="text-sm text-foreground/70">
+            Token saving: {savedTokens}
+          </p>
+          <p className="text-2xl font-bold text-accent">
+            Percentage: {savedPercent}%
+          </p>
         </div>
       </div>
     </main>
