@@ -9,17 +9,13 @@ export default function Home() {
   const [mode, setMode] = useState("full-code");
   const inputTokens = countTokens(code);
   const result = parseCode(code);
-  console.log(result.error);
   const output = removeIndentation(result.code);
   const outputTokens = countTokens(output);
   const savedTokens = inputTokens - outputTokens;
   const savedPercent = inputTokens > 0 ? Math.round(savedTokens / inputTokens * 100) : 0;
 
-
-
   function handleCodeChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
     const newCode = e.target.value;
-
     setCode(newCode);
   }
 
@@ -65,6 +61,8 @@ export default function Home() {
             placeholder="Paste your component here..."
             className="h-96 w-full resize-none rounded-xl border border-neutral-800 bg-neutral-900 p-4 font-mono text-xs leading-relaxed focus:border-emerald-400 focus:outline-none"
           />
+          {result.error ? <p>Error: {result.error}</p> : null}
+          {result.errorPosition ? <span>Line: {result.errorPosition.line}, Column: {result.errorPosition.column}</span> : null}
           <p>Token count: {inputTokens}</p>
         </div>
         {/*output*/}
