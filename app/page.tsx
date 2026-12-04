@@ -30,9 +30,10 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center gap-8 px-6 py-12">
       <div className="max-w-2xl text-center">
-        <h1 className="text-5xl font-display font-bold tracking-tight md:text-7xl">
+        <h1 className="text-5xl font-display tracking-wider font-bold md:text-7xl">
           Codecutter
         </h1>
+
         <h2 className="mt-2 text-lg text-accent">
           Cut your code, save your tokens
         </h2>
