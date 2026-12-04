@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
   title: "Codecutter",
   description:
-    "Trim your React and Tailwind components before pasting them into any AI assistant, and save tokens. Runs entirely in your browser — nothing is uploaded.",
+    "Trim your React and Tailwind components before pasting them into Claude, ChatGpt, Gemini or any AI assistant, and save tokens. Runs entirely in your browser — nothing is uploaded.",
   appleWebApp: {
     title: "Codecutter",
   },
